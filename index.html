@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>숫자경매게임</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Core Platform R&amp;D Group</p>
+          <h1>숫자경매게임</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="soundButton" class="sound-button" type="button" aria-pressed="true">
+            <span aria-hidden="true">♪</span>
+            효과음
+          </button>
+          <div id="statusPill" class="status-pill">파일 대기</div>
+        </div>
+      </header>
+
+      <main class="auction-layout">
+        <section class="control-panel" aria-label="경매 설정">
+          <div class="panel-heading">
+            <span class="panel-index">01</span>
+            <h2>입찰 파일</h2>
+          </div>
+
+          <label id="dropZone" class="drop-zone" for="fileInput">
+            <input id="fileInput" type="file" accept=".xlsx,.csv" />
+            <span class="drop-icon">⬆</span>
+            <strong id="fileName">엑셀 파일 업로드</strong>
+            <span id="fileMeta">응답일시, 참여자명, 경매번호 컬럼 필요</span>
+          </label>
+
+          <div id="errorBox" class="error-box" role="alert" hidden></div>
+
+          <div class="panel-heading compact">
+            <span class="panel-index">02</span>
+            <h2>숫자 박스</h2>
+          </div>
+
+          <div class="board-size-control">
+            <label for="boardSizeInput">
+              <span>사용 숫자</span>
+              <small>1부터 입력한 숫자까지 사용</small>
+            </label>
+            <div class="board-size-row">
+              <input id="boardSizeInput" type="number" min="10" max="100" step="1" value="100" inputmode="numeric" />
+              <button class="size-preset" type="button" data-board-size="50">50</button>
+              <button class="size-preset" type="button" data-board-size="100">100</button>
+            </div>
+          </div>
+
+          <div class="panel-heading compact">
+            <span class="panel-index">03</span>
+            <h2>게임 방식</h2>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="게임 방식 선택">
+            <button class="mode-button" type="button" data-mode="min" aria-pressed="true">
+              <span>최소</span>
+              <small>겹치지 않는 가장 낮은 수</small>
+            </button>
+            <button class="mode-button" type="button" data-mode="max" aria-pressed="false">
+              <span>최대</span>
+              <small>겹치지 않는 가장 높은 수</small>
+            </button>
+          </div>
+
+          <div id="summaryStats" class="stats-grid" aria-live="polite">
+            <div>
+              <span>입찰</span>
+              <strong>0</strong>
+            </div>
+            <div>
+              <span>참여자</span>
+              <strong>0</strong>
+            </div>
+            <div>
+              <span>단독 숫자</span>
+              <strong>0</strong>
+            </div>
+            <div>
+              <span>중복 숫자</span>
+              <strong>0</strong>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="startButton" class="primary-button" type="button" disabled>
+              <span class="button-mark">▶</span>
+              경매시작
+            </button>
+            <button id="resetButton" class="ghost-button" type="button">
+              초기화
+            </button>
+          </div>
+        </section>
+
+        <section class="stage-panel" aria-label="경매 진행">
+          <canvas id="arenaCanvas" aria-hidden="true"></canvas>
+          <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+          <div id="nameEffectLayer" class="name-effect-layer" aria-hidden="true"></div>
+
+          <div class="stage-content">
+            <div class="stage-header">
+              <div>
+                <p id="gameSubtitle" class="eyebrow">파일을 올리면 경매판이 열립니다</p>
+                <h2 id="stageTitle">대기 중</h2>
+              </div>
+              <span id="scanDirection" class="scan-chip">스캔 없음</span>
+            </div>
+
+            <div id="countdown" class="countdown" aria-live="assertive" hidden>3</div>
+
+            <div class="number-display" aria-live="polite">
+              <span id="stageState" class="stage-state">READY</span>
+              <strong id="currentNumber">--</strong>
+              <span id="verdict" class="verdict">입찰 파일을 기다리는 중</span>
+            </div>
+
+            <div id="numberGrid" class="number-grid" aria-label="1부터 100까지 숫자 보드"></div>
+
+            <div class="board-actions">
+              <button id="goButton" class="go-button" type="button" hidden>GO</button>
+            </div>
+
+            <div id="participantList" class="participant-strip">
+              <span class="participant-empty">공개된 참여자가 없습니다</span>
+            </div>
+
+            <div id="winnerPanel" class="winner-panel" hidden>
+              <span>최종 낙찰</span>
+              <strong id="winnerNumber">--</strong>
+              <p id="winnerName">--</p>
+              <small id="winnerDetail">--</small>
+            </div>
+
+            <div class="progress-wrap" aria-label="공개 진행률">
+              <div class="progress-track">
+                <div id="progressFill" class="progress-fill"></div>
+              </div>
+              <span id="progressLabel">0 / 0</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
